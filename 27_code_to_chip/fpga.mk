@@ -19,7 +19,7 @@ $(TOP).json: $(SRC)
 #    --freq 25: timing analysis against the 25 MHz clock of the Go Board
 $(TOP).asc: $(TOP).json $(PCF)
 	nextpnr-ice40 --hx1k --package vq100 --freq 25 --json $< --pcf $(PCF) --asc $@ \
-	    2>&1 | tee $(TOP)_nextpnr.log | grep -E "(ICESTORM_LC|ICESTORM_RAM|SB_IO): |Max frequency for clock|ERROR"
+	    2>&1 | tee $(TOP)_nextpnr.log | grep -E "^Info:\s+(ICESTORM_LC|ICESTORM_RAM|SB_IO):|Max frequency for clock|ERROR"
 
 # 3. bitstream: the configuration of the chip as a binary file
 $(TOP).bin: $(TOP).asc
