@@ -27,12 +27,13 @@ Requirements: [Icarus Verilog](https://steveicarus.github.io/iverilog/), and GTK
 | `26_cpu_verilog/01-alu` | `iverilog -o sim alu_tb.v alu.v alu_cell.v && vvp sim` |
 | `26_cpu_verilog/02-control` | `iverilog -o sim control_tb.v control.v alu_control.v imm_gen.v && vvp sim` |
 | `26_cpu_verilog/03-cpu` | `iverilog -o sim cpu_tb.v cpu.v instr_mem.v data_mem.v regfile.v alu.v alu_cell.v control.v alu_control.v imm_gen.v && vvp sim` |
+| `31_performance/00-instruction-mix` | `iverilog -o sim perf_tb.v cpu.v instr_mem.v data_mem.v regfile.v alu.v alu_cell.v control.v alu_control.v imm_gen.v && vvp sim` |
 
 Waveforms are written as `.vcd` files and can be opened with `gtkwave <file>.vcd`.
 
 The exhaustive tests of the sequential multiplier and divider run through all 65,536 input combinations
 and take a few seconds.
-In `26_cpu_verilog/03-cpu`, Icarus warns that `program.hex` has fewer than 64 words. That is fine:
+In `26_cpu_verilog/03-cpu` and `31_performance/00-instruction-mix`, Icarus warns that `program.hex` has fewer than 64 words. That is fine:
 the rest of the instruction memory is never used.
 
 ## Chapter 27: on the FPGA (Nandland Go Board)
