@@ -36,12 +36,15 @@ Requirements: [Icarus Verilog](https://steveicarus.github.io/iverilog/), and GTK
 | `34_data_hazards/00-forwarding` | `iverilog -o sim load_tb.v cpu.v forwarding_unit.v instr_mem.v data_mem.v regfile.v alu.v alu_cell.v alu_control.v control.v imm_gen.v && vvp sim` (FAILED is expected: no load-use stall yet) |
 | `34_data_hazards/01-load-use` | `iverilog -o sim load_tb.v cpu.v hazard_unit.v forwarding_unit.v instr_mem.v data_mem.v regfile.v alu.v alu_cell.v alu_control.v control.v imm_gen.v && vvp sim` |
 | `34_data_hazards/01-load-use` | `iverilog -o sim cpu_tb.v cpu.v hazard_unit.v forwarding_unit.v instr_mem.v data_mem.v regfile.v alu.v alu_cell.v alu_control.v control.v imm_gen.v && vvp sim` |
+| `35_control_hazards/00-flush` | `iverilog -o sim cpu_tb.v cpu.v forwarding_unit.v hazard_unit.v instr_mem.v data_mem.v regfile.v alu.v alu_cell.v alu_control.v control.v imm_gen.v && vvp sim` |
+| `35_control_hazards/01-branch-in-ex` | `iverilog -o sim cpu_tb.v cpu.v forwarding_unit.v hazard_unit.v instr_mem.v data_mem.v regfile.v alu.v alu_cell.v alu_control.v control.v imm_gen.v && vvp sim` |
+| `35_control_hazards/02-prediction` | `iverilog -o sim cpu_tb.v cpu.v branch_predictor.v forwarding_unit.v hazard_unit.v instr_mem.v data_mem.v regfile.v alu.v alu_cell.v alu_control.v control.v imm_gen.v && vvp sim` |
 
 Waveforms are written as `.vcd` files and can be opened with `gtkwave <file>.vcd`.
 
 The exhaustive tests of the sequential multiplier and divider run through all 65,536 input combinations
 and take a few seconds.
-In `26_cpu_verilog/03-cpu`, `31_performance/00-instruction-mix`, `32_multicycle/01-cpu`, `33_pipelining/00-cpu` and `34_data_hazards`, Icarus warns that the program file has fewer than 64 words. That is fine:
+In `26_cpu_verilog/03-cpu`, `31_performance/00-instruction-mix`, `32_multicycle/01-cpu`, `33_pipelining/00-cpu`, `34_data_hazards` and `35_control_hazards`, Icarus warns that the program file has fewer than 64 words. That is fine:
 the rest of the instruction memory is never used (from `33_pipelining` on, it is filled with `nop`).
 
 ## Chapter 27: on the FPGA (Nandland Go Board)
