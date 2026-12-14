@@ -39,12 +39,14 @@ Requirements: [Icarus Verilog](https://steveicarus.github.io/iverilog/), and GTK
 | `35_control_hazards/00-flush` | `iverilog -o sim cpu_tb.v cpu.v forwarding_unit.v hazard_unit.v instr_mem.v data_mem.v regfile.v alu.v alu_cell.v alu_control.v control.v imm_gen.v && vvp sim` |
 | `35_control_hazards/01-branch-in-ex` | `iverilog -o sim cpu_tb.v cpu.v forwarding_unit.v hazard_unit.v instr_mem.v data_mem.v regfile.v alu.v alu_cell.v alu_control.v control.v imm_gen.v && vvp sim` |
 | `35_control_hazards/02-prediction` | `iverilog -o sim cpu_tb.v cpu.v branch_predictor.v forwarding_unit.v hazard_unit.v instr_mem.v data_mem.v regfile.v alu.v alu_cell.v alu_control.v control.v imm_gen.v && vvp sim` |
+| `36_caching/00-direct-mapped` | `iverilog -o sim cache_tb.v cache.v main_mem.v && vvp sim` |
+| `36_caching/01-cpu-with-cache` | `iverilog -o sim cpu_tb.v cpu.v cache.v main_mem.v branch_predictor.v forwarding_unit.v hazard_unit.v data_mem.v regfile.v alu.v alu_cell.v alu_control.v control.v imm_gen.v && vvp sim` |
 
 Waveforms are written as `.vcd` files and can be opened with `gtkwave <file>.vcd`.
 
 The exhaustive tests of the sequential multiplier and divider run through all 65,536 input combinations
 and take a few seconds.
-In `26_cpu_verilog/03-cpu`, `31_performance/00-instruction-mix`, `32_multicycle/01-cpu`, `33_pipelining/00-cpu`, `34_data_hazards` and `35_control_hazards`, Icarus warns that the program file has fewer than 64 words. That is fine:
+In `26_cpu_verilog/03-cpu`, `31_performance/00-instruction-mix`, `32_multicycle/01-cpu`, `33_pipelining/00-cpu`, `34_data_hazards`, `35_control_hazards` and `36_caching/01-cpu-with-cache`, Icarus warns that the program file has fewer than 64 words. That is fine:
 the rest of the instruction memory is never used (from `33_pipelining` on, it is filled with `nop`).
 
 ## Chapter 27: on the FPGA (Nandland Go Board)
